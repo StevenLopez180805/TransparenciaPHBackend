@@ -3,8 +3,10 @@ import {
   PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
+  OneToMany,
   UpdateDateColumn,
 } from 'typeorm';
+import { ApartmentAssignment } from '../../apartment-assignment/entities/apartment-assignment.entity';
 import { Role } from '../types';
 
 @Entity('users')
@@ -33,6 +35,9 @@ export class User {
 
   @Column({ default: true })
   isActive!: boolean;
+
+  @OneToMany(() => ApartmentAssignment, (assignment) => assignment.user)
+  assignments?: ApartmentAssignment[];
 
   @CreateDateColumn()
   createdAt!: Date;
