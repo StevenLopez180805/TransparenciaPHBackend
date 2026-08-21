@@ -1,4 +1,5 @@
-import { IsEmail, IsString, MinLength, MaxLength } from 'class-validator';
+import { IsEmail, IsEnum, IsOptional, IsString, MinLength, MaxLength } from 'class-validator';
+import { Role } from '../types';
 
 export class CreateUserDto {
   @IsString()
@@ -18,4 +19,8 @@ export class CreateUserDto {
   @MinLength(8)
   @MaxLength(32)
   password!: string;
+
+  @IsOptional()
+  @IsEnum(Role)
+  role?: Role;
 }

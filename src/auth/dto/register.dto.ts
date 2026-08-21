@@ -1,9 +1,12 @@
 import {
   IsEmail,
+  IsEnum,
+  IsOptional,
   IsString,
   MaxLength,
   MinLength,
 } from 'class-validator';
+import { Role } from 'src/user/types';
 
 export class RegisterDto {
   @IsString()
@@ -23,4 +26,8 @@ export class RegisterDto {
   @MinLength(8)
   @MaxLength(32)
   password!: string;
+
+  /* @IsOptional()
+  @IsEnum(Role)
+  role?: Role; */
 }
